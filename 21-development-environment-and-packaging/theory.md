@@ -1,17 +1,16 @@
-# Chapter 21 — Development Environment and Packaging — Theory
+# Development Environment and Packaging — Advanced Theory
 
-## Core concepts
-venv, pip, dependency pinning, requirements, pyproject.toml, package layouts, build backends, wheels, source distributions, entry points and versioning.
+## Environment isolation
+Use venv to create project-specific environments. Install dependencies into the active environment and avoid modifying system Python. Record reproducible dependency constraints and separate runtime dependencies from development tools.
 
-## Engineering guidance
-Prefer readable code, handle boundary/error cases, use standard-library tools where sufficient, add useful type hints and test observable behavior. Label CPython-specific details and version dependencies explicitly.
+## pip and dependency resolution
+pip installs distributions from package indexes. Requirements files can pin exact versions for repeatable environments; constraints limit versions without necessarily declaring direct dependencies. Pinning alone does not guarantee reproducible builds if artifacts or platform dependencies change.
 
-## Common pitfalls
-- Ignoring edge cases and invalid inputs.
-- Treating implementation details as language guarantees.
-- Optimizing without measurement.
+## Project metadata
+pyproject.toml is the modern project configuration file. It can declare build-system requirements and project metadata/dependencies. Build backends create source distributions and wheels. Understand the distinction between a project, a distribution artifact and an installed import package.
 
-## References
-- [Python Tutorial](https://docs.python.org/3/tutorial/)
-- [Language Reference](https://docs.python.org/3/reference/)
-- [Standard Library](https://docs.python.org/3/library/)
+## Packaging and entry points
+A wheel is an installable built distribution; an sdist contains source and build metadata. Console scripts expose command entry points. Test both editable installation during development and clean installation from built artifacts.
+
+## Supply-chain hygiene
+Use trusted indexes, review dependency provenance, minimize dependencies, update deliberately and avoid committing secrets or local environments. Reproducibility includes Python version, platform, build backend and dependency resolution policy.
