@@ -1,0 +1,2 @@
+# Answers and Explanations
+An iterable can produce an iterator; an iterator supplies values through next() and signals exhaustion with StopIteration. range represents an arithmetic progression. enumerate pairs indices with values. zip pairs values and stops at the shortest input by default; strict=True raises ValueError for unequal lengths (Python 3.10+). Loop else runs only without break. Nested loops over n and m items commonly perform O(n*m) work.
