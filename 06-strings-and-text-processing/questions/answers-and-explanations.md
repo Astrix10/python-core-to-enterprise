@@ -1,0 +1,2 @@
+# Answers and Explanations
+str is immutable Unicode text. Slices exclude the stop index. strip removes leading/trailing whitespace by default. bytes stores byte values; encode converts str to bytes and decode converts bytes to str. len counts Unicode code points, not grapheme clusters. Specify encoding at I/O boundaries. join is suitable for assembling fragments. re.fullmatch requires the whole input to match. Raw literals reduce escaping conflicts between Python and regex syntax.
