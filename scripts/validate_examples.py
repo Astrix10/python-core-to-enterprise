@@ -8,11 +8,15 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ARGUMENTS = {\n    "01-introduction-to-python/examples/intermediate/arguments.py": ["Ada"],\n}\n\nEXAMPLE_FILES = sorted(
+ARGUMENTS = {
+    "01-introduction-to-python/examples/intermediate/arguments.py": ["Ada"],
+}
+EXAMPLE_FILES = sorted(
     path
     for chapter in ROOT.glob("[0-9][0-9]-*")
     for path in (chapter / "examples").rglob("*.py")
 )
+
 
 def main() -> int:
     failures: list[str] = []
@@ -50,6 +54,7 @@ def main() -> int:
         print("\n".join(failures), file=sys.stderr)
         return 1
     return 0
+
 
 if __name__ == "__main__":
     raise SystemExit(main())
