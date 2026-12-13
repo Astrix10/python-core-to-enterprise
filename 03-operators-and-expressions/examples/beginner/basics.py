@@ -1,0 +1,5 @@
+print(7 / 2, 7 // 2, -7 // 2, 7 % 2)
+print(2 ** 5)
+print(3 < 5 <= 5)
+print("py" in "python")
+print(None is None)
