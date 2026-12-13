@@ -1,28 +1,37 @@
 # Chapter 06 — Strings and Text Processing
 
 ## Purpose
-Build a reliable understanding of strings and text processing as part of core-to-advanced Python.
+Handle Unicode text, byte boundaries, formatting and structured text validation safely.
+
+## Prerequisites
+Chapters 01–05; Python 3.12+.
 
 ## Learning outcomes
-- Explain the chapter's key concepts and terminology.
-- Select appropriate Python features for a given problem.
-- Write and run idiomatic examples.
-- Identify edge cases, trade-offs and common mistakes.
+- Explain string immutability and Unicode code points.
+- Use indexing, slicing, methods and f-strings.
+- Convert between text and bytes with explicit encodings.
+- Apply regular expressions appropriately.
 
-## Topic coverage
-Strings are immutable Unicode text sequences. Cover literals, indexing, slicing, methods, f-string formatting, encoding and decoding, bytes/bytearray and regular expressions. Distinguish text from encoded bytes and specify encodings at I/O boundaries.
+## Topics
+1. Unicode and immutability
+2. Literals and escapes
+3. Indexing and slicing
+4. String methods and formatting
+5. split and join
+6. str and bytes
+7. Encoding and decoding
+8. Regular expressions and normalization
 
-## Study workflow
-1. Read [theory](theory.md).
-2. Run and modify [the example](examples/main.py).
-3. Complete [practice](practice.md) before checking your own notes.
-4. Explain the interview prompt aloud and review the official references.
+## Study sequence
+Read theory and internals, run graded examples, complete exercises, attempt question banks and build the text audit utility.
+
+## Resources
+- [Theory](theory.md) · [Internals](internal-working.md) · [Diagram](diagrams/concept-flow.md)
+- [Exercises](exercises/questions.md) · [Solutions](exercises/solutions/README.md)
+- [Interview prep](interview-preparation.md) · [Project](projects/chapter-lab.md)
 
 ## Completion checklist
-- [ ] Concepts understood
-- [ ] Example executed and modified
-- [ ] Exercises completed
-- [ ] Questions answered
-- [ ] Interview explanation practiced
-
-**Baseline:** Python 3.12+ unless a topic documents a different minimum version.
+- [ ] Non-ASCII examples run
+- [ ] Encoding errors tested
+- [ ] Question banks answered
+- [ ] Text audit lab completed
