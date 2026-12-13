@@ -1,17 +1,16 @@
-# Chapter 22 — Concurrency and Parallelism — Theory
+# Concurrency and Parallelism — Advanced Theory
 
-## Core concepts
-Concurrency vs parallelism, I/O vs CPU work, threading, multiprocessing, locks, queues, race conditions, deadlocks, executors, futures and GIL caveats.
+## Models
+Concurrency structures overlapping tasks; parallelism executes tasks simultaneously. Choose threads for blocking I/O and shared-memory coordination, processes for CPU-bound Python work when process overhead is justified, and asyncio for high-concurrency cooperative I/O.
 
-## Engineering guidance
-Prefer readable code, handle boundary/error cases, use standard-library tools where sufficient, add useful type hints and test observable behavior. Label CPython-specific details and version dependencies explicitly.
+## Threads
+Threads share process memory. Protect invariants with locks and synchronization primitives; do not assume compound operations are atomic. Avoid holding locks across slow I/O. Use queue for producer/consumer communication and ThreadPoolExecutor for bounded task execution.
 
-## Common pitfalls
-- Ignoring edge cases and invalid inputs.
-- Treating implementation details as language guarantees.
-- Optimizing without measurement.
+## Processes
+Processes have separate address spaces and communicate through serialization, pipes, queues or shared memory. Account for startup, pickling, process start methods and platform differences. Protect the main entry point for spawn-based environments.
 
-## References
-- [Python Tutorial](https://docs.python.org/3/tutorial/)
-- [Language Reference](https://docs.python.org/3/reference/)
-- [Standard Library](https://docs.python.org/3/library/)
+## GIL and runtime versions
+Traditional CPython builds use the GIL to serialize execution of Python bytecode in a process, limiting CPU-bound thread parallelism. Free-threaded CPython builds are available experimentally/optionally in newer releases; extension compatibility and performance characteristics differ. Never assume one universal runtime configuration.
+
+## Correctness and resilience
+Race conditions, deadlocks, starvation and cancellation require design. Use bounded queues, timeouts where appropriate, clear ownership and graceful shutdown. Measure end-to-end throughput, latency and resource cost.
