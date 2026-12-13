@@ -1,17 +1,19 @@
-# Chapter 18 — Python Internals and Language Mechanics — Theory
+# Python Internals and Language Mechanics — Advanced Theory
 
-## Core concepts
-Data model, bytecode, identity, descriptors, attribute lookup, MRO/C3, __new__/__init__, metaclasses, code objects and CPython memory/GC details.
+## Data model
+Every Python object has identity, type and value. Special methods define protocols such as iteration, attribute access, arithmetic, context management and async execution. Prefer documented protocols over implementation assumptions.
 
-## Engineering guidance
-Prefer readable code, handle boundary/error cases, use standard-library tools where sufficient, add useful type hints and test observable behavior. Label CPython-specific details and version dependencies explicitly.
+## Names and execution
+Names bind to objects in namespaces. Scope rules determine lookup; closures retain free-variable cells. Class bodies execute to create a namespace that is then used to construct a class object.
 
-## Common pitfalls
-- Ignoring edge cases and invalid inputs.
-- Treating implementation details as language guarantees.
-- Optimizing without measurement.
+## Attribute access and descriptors
+Attribute lookup can involve instance/class dictionaries, descriptors and MRO. Properties, methods and many managed attributes use descriptor semantics. __getattribute__ controls lookup; __getattr__ is a fallback.
 
-## References
-- [Python Tutorial](https://docs.python.org/3/tutorial/)
-- [Language Reference](https://docs.python.org/3/reference/)
-- [Standard Library](https://docs.python.org/3/library/)
+## Class creation and MRO
+Class creation can be customized with metaclasses and __init_subclass__. Multiple inheritance uses C3 MRO. super() follows that order and enables cooperative methods.
+
+## Memory and lifecycle
+Reference management and garbage collection are implementation concerns. CPython uses reference counting plus cyclic garbage collection, but other implementations may differ. Do not rely on immediate finalization; use context managers for resources.
+
+## Bytecode and performance
+dis exposes bytecode for diagnostics, not as a stable language contract. Opcode sequences vary by version and specialization. Profile behavior at application level before optimizing.
