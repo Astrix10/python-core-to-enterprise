@@ -1,32 +1,26 @@
 # Chapter 05 — Loops and Iteration
 
-## Core concepts
+## for and iterables
+A for loop works with any iterable, not only numeric ranges. It obtains an iterator and requests values until StopIteration. Prefer direct iteration when an index is not needed.
 
-Use for to iterate over iterables and while for condition-controlled repetition. Master range, enumerate, zip, reversed and sorted. Understand loop control, iterator exhaustion and avoiding mutation of a collection while iterating over it.
+## while and termination
+while reevaluates a condition before each iteration. Ensure each path makes progress toward termination. State a loop invariant when the algorithm is non-trivial.
 
-## Practical example
+## range, enumerate and zip
+range represents an arithmetic progression and does not eagerly build a list. enumerate pairs values with indices. zip combines corresponding values and stops at the shortest input by default; strict=True (Python 3.10+) raises ValueError for unequal lengths.
 
-See [examples/main.py](examples/main.py). Run it with:
+## Loop control and complexity
+break exits; continue skips the remainder of the current iteration. Loop else executes only without break. Nested loops over n and m items often perform O(n*m) work.
 
-```bash
-python 05-loops-and-iteration/examples/main.py
+## Mutation during iteration
+Avoid changing the size/order of a collection while traversing it. Build a new collection, iterate over a copy, or use a deliberate index strategy.
+
+## Example
+```python
+names = ["Ada", "Grace"]
+for index, name in enumerate(names, start=1):
+    print(index, name)
 ```
+Output: `1 Ada` and `2 Grace`.
 
-## Engineering guidance
-- Prefer readable, explicit code over clever constructs.
-- Check edge cases and document assumptions.
-- Use standard-library functionality where it is sufficient.
-- Add type hints where they clarify contracts.
-- Test behavior rather than implementation details.
-
-## Common pitfalls
-- Applying a feature without understanding its semantics.
-- Ignoring empty inputs, invalid values or boundary conditions.
-- Assuming CPython implementation details are guaranteed by the language.
-- Optimizing without measurement.
-
-## Further reading
-- [Python Tutorial](https://docs.python.org/3/tutorial/)
-- [Python Language Reference](https://docs.python.org/3/reference/)
-- [Python Standard Library](https://docs.python.org/3/library/)
-- [Python FAQ](https://docs.python.org/3/faq/)
+Further reading: [for statement](https://docs.python.org/3/reference/compound_stmts.html#the-for-statement), [iterator types](https://docs.python.org/3/library/stdtypes.html#iterator-types).
