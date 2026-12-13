@@ -1,17 +1,16 @@
-# Chapter 28 — Python Interview Preparation — Theory
+# Python Interview Preparation — Advanced Theory
 
-## Core concepts
-Review syntax, types, collections, functions, scope, OOP, exceptions, generators, decorators, context managers, internals, typing, packaging, testing, concurrency and asyncio.
+## Explain concepts precisely
+For every topic, state the public contract, demonstrate behavior, discuss edge cases and distinguish language guarantees from CPython details. Avoid memorized claims such as “everything is passed by reference” or “the GIL makes code thread-safe.”
 
-## Engineering guidance
-Prefer readable code, handle boundary/error cases, use standard-library tools where sufficient, add useful type hints and test observable behavior. Label CPython-specific details and version dependencies explicitly.
+## Problem-solving method
+Clarify input/output, constraints and invalid cases. Propose a straightforward solution, state an invariant, analyze time/space complexity, implement readable code, then test normal, empty, boundary and adversarial inputs.
 
-## Common pitfalls
-- Ignoring edge cases and invalid inputs.
-- Treating implementation details as language guarantees.
-- Optimizing without measurement.
+## Language mastery
+Be ready to explain object identity/mutability, parameter binding, scope/closures, iterator protocol, generators, decorators, descriptors, MRO, context managers, exceptions, imports, typing and async/concurrency semantics.
 
-## References
-- [Python Tutorial](https://docs.python.org/3/tutorial/)
-- [Language Reference](https://docs.python.org/3/reference/)
-- [Standard Library](https://docs.python.org/3/library/)
+## Engineering judgment
+Discuss testing boundaries, packaging, dependency management, logging, profiling, resource safety, secure input handling and maintainability. Choose the simplest abstraction that satisfies requirements.
+
+## Communication
+Think aloud, clarify assumptions, explain trade-offs and acknowledge uncertainty. When a behavior depends on implementation/version, say so and verify rather than overclaim.
