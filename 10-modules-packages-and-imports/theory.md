@@ -1,19 +1,16 @@
-# Chapter 10 — Modules Packages and Imports — Theory
+# Modules, Packages and Imports — Advanced Theory
 
-## Core concepts
-Module and package layout, import forms, __init__.py, relative imports, sys.path, caching, circular imports, namespace packages and import side effects.
+## Modules and namespaces
+A module is an object providing a namespace. import binds a module object; from-import binds selected attributes into the current namespace. Module-level statements execute during first import, so imports should not trigger network calls, file writes or process startup.
 
-## Engineering guidance
-Prefer readable, explicit code. Handle empty, invalid and boundary inputs. Use standard-library tools where sufficient. Add type hints where they clarify contracts. Test observable behavior, not incidental implementation details. Clearly label CPython-specific details and version dependencies.
+## Import cache and search
+Loaded modules are held in sys.modules. Later imports normally reuse the cached object. The import system consults meta-path finders and loaders; sys.path influences the path-based finder. Do not modify sys.path to conceal an incorrect project layout.
 
-## Common pitfalls
-- Applying a feature without understanding its semantics.
-- Ignoring error paths and boundary conditions.
-- Treating implementation details as language guarantees.
-- Optimizing without measurement.
+## Packages
+A regular package commonly has __init__.py; namespace packages can span locations and omit it. Prefer explicit public APIs and absolute imports for clarity; relative imports are useful within cohesive packages.
 
-## References
-- [Python Tutorial](https://docs.python.org/3/tutorial/)
-- [Language Reference](https://docs.python.org/3/reference/)
-- [Standard Library](https://docs.python.org/3/library/)
-- [Python FAQ](https://docs.python.org/3/faq/)
+## Circular imports
+A cycle can expose a partially initialized module because a module enters sys.modules before its execution completes. Break cycles by moving shared contracts to a lower-level module or restructuring dependencies.
+
+## Execution
+Use python -m package.module for package-aware execution. The __main__ guard keeps script behavior out of import.
