@@ -1,19 +1,29 @@
-# Chapter 07 — Built-in Data Structures — Theory
+# Chapter 07 — Built-in Data Structures
 
-## Core concepts
-Lists, tuples, sets and dictionaries; mutability, hashability, slicing, unpacking, comprehensions, sorting, copying and operation complexity.
+## Lists and tuples
+Lists are mutable ordered sequences. Tuples are immutable ordered sequences and support packing/unpacking. Tuple immutability is shallow: a tuple may contain mutable members.
 
-## Engineering guidance
-Prefer readable, explicit code. Handle empty, invalid and boundary inputs. Use standard-library tools where sufficient. Add type hints where they clarify contracts. Test observable behavior, not incidental implementation details. Clearly label CPython-specific details and version dependencies.
+## Sets
+Sets store unique hashable elements and support union, intersection, difference and symmetric difference. They are useful for uniqueness and membership checks.
 
-## Common pitfalls
-- Applying a feature without understanding its semantics.
-- Ignoring error paths and boundary conditions.
-- Treating implementation details as language guarantees.
-- Optimizing without measurement.
+## Dictionaries
+Dictionaries map hashable keys to values. Insertion order is guaranteed from Python 3.7. get, setdefault, update, pop, items, keys and values are common APIs.
 
-## References
-- [Python Tutorial](https://docs.python.org/3/tutorial/)
-- [Language Reference](https://docs.python.org/3/reference/)
-- [Standard Library](https://docs.python.org/3/library/)
-- [Python FAQ](https://docs.python.org/3/faq/)
+## Comprehensions
+List, set and dictionary comprehensions create collections from iterables. Keep them readable; use a normal loop for complex control flow.
+
+## Hashability and complexity
+Hashable objects must maintain stable hash/equality behavior while used as keys. Average set/dict lookup is typically O(1), though worst-case behavior can degrade. List membership is O(n).
+
+## Sorting
+sorted returns a new list; list.sort mutates in place and returns None. Sorting is stable.
+
+## Example
+```python
+values = [4, 1, 4, 2]
+print(sorted(values))
+print(set(values))
+```
+Output: `[1, 2, 4, 4]`; the set contains `{1, 2, 4}` (display order is not guaranteed).
+
+Further reading: [Built-in types](https://docs.python.org/3/library/stdtypes.html), [Sorting HOWTO](https://docs.python.org/3/howto/sorting.html).
