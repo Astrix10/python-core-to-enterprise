@@ -1,27 +1,32 @@
 # Curriculum Progress
 
-## Chapter expansion status — 2026-12-13
+## Detailed expansion — Chapters 02–07
 
-Chapters 02–07 are undergoing expansion to match the repository chapter authoring standard. Do not mark them complete yet.
+The following chapter materials have been added or expanded on main:
 
-| Chapter | Topic | Expansion status |
+| Chapter | Topic | Published content |
 |---:|---|---|
-| 02 | Variables, Types and Object References | Internal-working notes, concept diagram and graded runnable examples added; remaining standard sections and review pending |
-| 03 | Operators and Expressions | Internal-working notes, concept diagram and graded runnable examples added; remaining standard sections and review pending |
-| 04 | Conditional Statements and Control Flow | Internal-working notes and concept diagram added; graded examples and remaining standard sections pending |
-| 05 | Loops and Iteration | Internal-working notes and concept diagram added; graded examples and remaining standard sections pending |
-| 06 | Strings and Text Processing | Internal-working notes and concept diagram added; graded examples and remaining standard sections pending |
-| 07 | Built-in Data Structures | Internal-working notes and concept diagram added; graded examples and remaining standard sections pending |
+| 02 | Variables, Types and Object References | Expanded theory, internals, concept diagram, beginner/intermediate/advanced examples, six question-bank files, exercises, solution notes, project lab and interview preparation |
+| 03 | Operators and Expressions | Expanded theory, internals, concept diagram, beginner/intermediate/advanced examples, six question-bank files, exercises, solution notes, project lab and interview preparation |
+| 04 | Conditional Statements and Control Flow | Expanded theory, internals, concept diagram, question banks, exercises, solution notes, project lab, interview preparation and chapter guide |
+| 05 | Loops and Iteration | Expanded theory, internals, concept diagram, question banks, exercises, solution notes, project lab, interview preparation and chapter guide |
+| 06 | Strings and Text Processing | Expanded theory, internals, concept diagram, question banks, exercises, solution notes, project lab, interview preparation and chapter guide |
+| 07 | Built-in Data Structures | Expanded theory, internals, concept diagram, question banks, exercises, solution notes, project lab, interview preparation and chapter guide |
 
-## Required remaining work for Chapters 02–07
+## Validation status
 
-- [ ] Expand each chapter README and theory to the full authoring standard.
-- [ ] Add beginner, intermediate, advanced, output-based and scenario-based question banks with worked explanations.
-- [ ] Add exercises with separate worked solutions.
-- [ ] Add chapter-specific project/lab requirements and milestones.
-- [ ] Add interview preparation and follow-up prompts.
-- [ ] Validate every example under Python 3.12+ and correct expected output.
-- [ ] Verify paths and remove any accidental duplicate/nested directories.
-- [ ] Review links and cross-references.
+These chapters are **expanded, but not yet certified complete**. The question-bank answer files include explanations and worked output reasoning, but some exercise solution files are solution guidance rather than exhaustive line-by-line solutions for every exercise.
 
-A chapter is complete only after all required sections are present and checked. Existing starter practice files and single-example files are not a substitute for the full chapter structure.
+Remaining quality gates:
+- [ ] Execute every Python example under Python 3.12+ and capture/verify output.
+- [ ] Add automated tests for non-trivial examples and lab solutions.
+- [ ] Expand solution guides into complete worked solutions for every exercise.
+- [ ] Review all links and commands from the repository root.
+- [ ] Audit and remove accidental nested duplicate paths in Chapters 02–03 if present on the current branch.
+- [ ] Final editorial review against CHAPTER-STANDARD.md.
+
+## Scope
+
+This curriculum remains Python language-focused. AI, machine learning, data science and web/backend frameworks are intentionally excluded and belong in separate learning tracks.
+
+A chapter must pass all validation gates before it is marked Complete.
