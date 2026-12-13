@@ -1,17 +1,16 @@
-# Chapter 16 — Context Managers and Resource Management — Theory
+# Context Managers and Resource Management — Advanced Theory
 
-## Core concepts
-with protocol, __enter__/__exit__, contextlib.contextmanager, ExitStack, exception suppression and deterministic cleanup.
+## Resource lifetime
+Files, locks, temporary directories and transactions have lifetimes that should be explicit. A context manager defines entry and exit behavior and is used through with.
 
-## Engineering guidance
-Prefer readable code, handle boundary and error cases, use standard-library tools where sufficient, add useful type hints and test observable behavior. Label CPython-specific details and version dependencies explicitly.
+## Protocol
+A synchronous context manager implements __enter__ and __exit__. __exit__ receives exception information and may suppress an exception by returning a truthy value. Suppression should be rare and explicit. The with statement guarantees exit handling when control leaves the suite, including exceptional exit.
 
-## Common pitfalls
-- Ignoring edge cases and invalid inputs.
-- Treating implementation details as language guarantees.
-- Optimizing without measurement.
+## contextlib
+contextlib.contextmanager turns a generator function into a context manager: code before yield is entry; code after yield is exit/cleanup. Use try/finally around yield for reliable cleanup. ExitStack supports a dynamic number of resources.
 
-## References
-- [Python Tutorial](https://docs.python.org/3/tutorial/)
-- [Language Reference](https://docs.python.org/3/reference/)
-- [Standard Library](https://docs.python.org/3/library/)
+## Async context managers
+Async context managers use __aenter__ and __aexit__ with async with. They are useful when acquisition/release requires awaiting.
+
+## Engineering principles
+Acquire resources as late as practical, release them deterministically, avoid suppressing unknown exceptions, and test cleanup on both success and failure paths.
