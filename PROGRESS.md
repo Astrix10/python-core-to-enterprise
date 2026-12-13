@@ -1,32 +1,40 @@
 # Curriculum Progress
 
-## Detailed expansion — Chapters 02–07
+## Repository-wide expansion — 28 chapters
 
-The following chapter materials have been added or expanded on main:
+All 28 chapters now have a published, structured learning pack on `main`. Each chapter includes:
+- A chapter guide with prerequisites, measurable outcomes, topic index and study sequence.
+- Expanded theory and internal-working notes, with language guarantees separated from CPython/runtime details where relevant.
+- A concept-flow diagram.
+- Progressive examples (beginner, intermediate and advanced) or, for packaging-specific material, runnable workflow/configuration examples.
+- A question bank covering beginner, intermediate, advanced, output-prediction and scenario-based reasoning, with worked explanations.
+- Exercises and a solution guide.
+- A chapter project/lab and interview preparation.
 
-| Chapter | Topic | Published content |
-|---:|---|---|
-| 02 | Variables, Types and Object References | Expanded theory, internals, concept diagram, beginner/intermediate/advanced examples, six question-bank files, exercises, solution notes, project lab and interview preparation |
-| 03 | Operators and Expressions | Expanded theory, internals, concept diagram, beginner/intermediate/advanced examples, six question-bank files, exercises, solution notes, project lab and interview preparation |
-| 04 | Conditional Statements and Control Flow | Expanded theory, internals, concept diagram, question banks, exercises, solution notes, project lab, interview preparation and chapter guide |
-| 05 | Loops and Iteration | Expanded theory, internals, concept diagram, question banks, exercises, solution notes, project lab, interview preparation and chapter guide |
-| 06 | Strings and Text Processing | Expanded theory, internals, concept diagram, question banks, exercises, solution notes, project lab, interview preparation and chapter guide |
-| 07 | Built-in Data Structures | Expanded theory, internals, concept diagram, question banks, exercises, solution notes, project lab, interview preparation and chapter guide |
+Chapters 02–07 retain separate difficulty/output/scenario question files. Chapters 01 and 08–28 use a consolidated, sectioned `questions/README.md` plus a separate worked-answer file. This is explicitly allowed by `CHAPTER-STANDARD.md`.
 
-## Validation status
+## Validation and quality status
 
-These chapters are **expanded, but not yet certified complete**. The question-bank answer files include explanations and worked output reasoning, but some exercise solution files are solution guidance rather than exhaustive line-by-line solutions for every exercise.
+<badge>Expanded — validation in progress</badge>
+
+The repository now includes:
+- `scripts/validate_examples.py`: compiles and executes all chapter example scripts in isolated temporary working directories.
+- `.github/workflows/python-validation.yml`: runs the validator with Python 3.12 on pushes, pull requests and manual dispatch.
+
+**Not yet certified complete:** the automated workflow has been added, but a successful GitHub Actions run has not yet been confirmed. Some solution guides explain the approach and provide representative worked solutions rather than exhaustive implementations for every exercise. A final editorial pass and expected-output verification are also outstanding.
 
 Remaining quality gates:
-- [ ] Execute every Python example under Python 3.12+ and capture/verify output.
-- [ ] Add automated tests for non-trivial examples and lab solutions.
-- [ ] Expand solution guides into complete worked solutions for every exercise.
-- [ ] Review all links and commands from the repository root.
-- [ ] Audit and remove accidental nested duplicate paths in Chapters 02–03 if present on the current branch.
-- [ ] Final editorial review against CHAPTER-STANDARD.md.
+- [ ] Confirm the GitHub Actions validation run passes on Python 3.12.
+- [ ] Fix any examples that fail syntax or execution checks.
+- [ ] Expand every exercise solution guide to a complete worked implementation where a prompt requires code.
+- [ ] Verify expected outputs, commands and cross-chapter links.
+- [ ] Review technical depth, terminology and version notes against the official Python 3.12 documentation.
+- [ ] Mark chapters complete only after the above checks pass.
+
+## Structure cleanup
+
+The accidental nested duplicate chapter paths previously found under Chapters 02–03 have been removed and the current tree audit reports no such nested paths.
 
 ## Scope
 
-This curriculum remains Python language-focused. AI, machine learning, data science and web/backend frameworks are intentionally excluded and belong in separate learning tracks.
-
-A chapter must pass all validation gates before it is marked Complete.
+This repository remains Python language and general-purpose Python engineering focused. AI, machine learning, data science and web/backend frameworks are intentionally excluded and belong in separate learning tracks.
