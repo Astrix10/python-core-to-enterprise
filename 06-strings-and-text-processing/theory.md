@@ -1,32 +1,27 @@
 # Chapter 06 — Strings and Text Processing
 
-## Core concepts
+## Unicode strings
+str is immutable Unicode text. Indexing and len operate on code points, not user-perceived grapheme clusters. One displayed character may consist of multiple code points.
 
-Strings are immutable Unicode text sequences. Cover literals, indexing, slicing, methods, f-string formatting, encoding and decoding, bytes/bytearray and regular expressions. Distinguish text from encoded bytes and specify encodings at I/O boundaries.
+## Literals, indexing and methods
+Use single, double or triple-quoted literals. Indexing is zero-based; negative indices count from the end. Slices exclude the stop position. Useful methods include strip, split, join, replace, find, startswith, endswith, lower and casefold.
 
-## Practical example
+## Formatting
+f-strings provide readable interpolation and format specifications. Use join to assemble many string fragments.
 
-See [examples/main.py](examples/main.py). Run it with:
+## Text and bytes
+str is text; bytes is a sequence of byte values. encode converts text to bytes; decode converts bytes to text. Specify encodings at I/O boundaries; UTF-8 is a common interoperable choice.
 
-```bash
-python 06-strings-and-text-processing/examples/main.py
+## Regular expressions
+The re module supports pattern matching. Use raw string literals for regex patterns and fullmatch when the entire input must satisfy a pattern. Prefer simple string methods where regex adds no value.
+
+## Example
+```python
+text = "café"
+encoded = text.encode("utf-8")
+print(encoded)
+print(encoded.decode("utf-8"))
 ```
+Output: `b'caf\\xc3\\xa9'` and `café`.
 
-## Engineering guidance
-- Prefer readable, explicit code over clever constructs.
-- Check edge cases and document assumptions.
-- Use standard-library functionality where it is sufficient.
-- Add type hints where they clarify contracts.
-- Test behavior rather than implementation details.
-
-## Common pitfalls
-- Applying a feature without understanding its semantics.
-- Ignoring empty inputs, invalid values or boundary conditions.
-- Assuming CPython implementation details are guaranteed by the language.
-- Optimizing without measurement.
-
-## Further reading
-- [Python Tutorial](https://docs.python.org/3/tutorial/)
-- [Python Language Reference](https://docs.python.org/3/reference/)
-- [Python Standard Library](https://docs.python.org/3/library/)
-- [Python FAQ](https://docs.python.org/3/faq/)
+Further reading: [Unicode HOWTO](https://docs.python.org/3/howto/unicode.html), [str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), [re](https://docs.python.org/3/library/re.html).
