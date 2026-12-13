@@ -1,17 +1,16 @@
-# Chapter 12 — File Handling and Serialization — Theory
+# File Handling and Serialization — Advanced Theory
 
-## Core concepts
-Use open with context managers, pathlib, encodings, binary files, JSON, CSV and temporary files. Treat pickle as unsafe for untrusted input.
+## File objects and paths
+open returns a file object. Use with to guarantee closure. pathlib.Path provides path operations without manual separator concatenation. Choose text or binary mode deliberately; text mode performs encoding/decoding and newline handling.
 
-## Engineering guidance
-Prefer readable code, handle boundary and error cases, use standard-library tools where sufficient, add useful type hints and test observable behavior. Label CPython-specific details and version dependencies explicitly.
+## Encoding and buffering
+Specify encoding explicitly for portable text. UTF-8 is a common interchange choice. Buffered I/O reduces system calls; flush/close controls when buffered data is passed onward, but close does not universally guarantee physical durability.
 
-## Common pitfalls
-- Ignoring edge cases and invalid inputs.
-- Treating implementation details as language guarantees.
-- Optimizing without measurement.
+## Structured formats
+JSON is interoperable but supports a limited set of types. CSV requires deliberate delimiter, quoting and newline handling. Pickle is Python-specific and unsafe for untrusted input because loading can execute arbitrary code.
 
-## References
-- [Python Tutorial](https://docs.python.org/3/tutorial/)
-- [Language Reference](https://docs.python.org/3/reference/)
-- [Standard Library](https://docs.python.org/3/library/)
+## Atomicity and durability
+For safer replacement, write a temporary file in the target directory, close it, then replace the destination with os.replace. Atomicity and durability vary by filesystem/platform; production systems may also need fsync and recovery policies.
+
+## Validation
+Parsing validates syntax/format, not domain invariants. Validate untrusted content after parsing and handle UnicodeDecodeError, format errors and I/O failures at the right boundary.
