@@ -1,19 +1,19 @@
-# Chapter 11 — Exception Handling — Theory
+# Exception Handling — Advanced Theory
 
-## Core concepts
-Exception hierarchy, propagation, try/except/else/finally, raise, custom exceptions, chaining and assertions. Catch specific exceptions and preserve context.
+## Errors and exceptions
+Syntax errors prevent parsing; exceptions arise during execution. Exceptions form a class hierarchy rooted at BaseException. Application code should generally catch Exception or specific expected subclasses, not BaseException, which includes process-control exceptions such as KeyboardInterrupt and SystemExit.
 
-## Engineering guidance
-Prefer readable, explicit code. Handle empty, invalid and boundary inputs. Use standard-library tools where sufficient. Add type hints where they clarify contracts. Test observable behavior, not incidental implementation details. Clearly label CPython-specific details and version dependencies.
+## Handling structure
+try encloses risky operations. except handles matching exceptions; else runs only when no exception occurs in the try suite; finally runs during normal and exceptional exit. Keep try blocks narrow so handlers do not hide unrelated bugs.
 
-## Common pitfalls
-- Applying a feature without understanding its semantics.
-- Ignoring error paths and boundary conditions.
-- Treating implementation details as language guarantees.
-- Optimizing without measurement.
+## Raising and chaining
+Use raise to signal a violated contract. Use raise NewError(...) from exc to preserve causal context. Custom exceptions should communicate domain-specific failure without duplicating built-in meanings.
 
-## References
-- [Python Tutorial](https://docs.python.org/3/tutorial/)
-- [Language Reference](https://docs.python.org/3/reference/)
-- [Standard Library](https://docs.python.org/3/library/)
-- [Python FAQ](https://docs.python.org/3/faq/)
+## Cleanup and groups
+Use context managers for deterministic resource cleanup. finally is appropriate for cleanup that must run regardless of success. ExceptionGroup and except* (Python 3.11+) support handling multiple concurrent failures.
+
+## Assertions
+assert is for developer invariants, not user-input validation: optimized execution may remove assertions. Validate external input explicitly.
+
+## Design
+Catch exceptions where recovery is possible. Preserve traceback and context; log once at an appropriate boundary rather than swallowing or repeatedly logging and rethrowing.
