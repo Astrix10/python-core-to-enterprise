@@ -1,0 +1,3 @@
+# Chapter Lab — Batch Report Generator
+
+Read a collection of records and produce summary counts, indexed output and paired comparisons. Use for/while, enumerate, zip(strict=True), search loops and comprehensions. Include an explicit policy for mismatched lengths and empty input. Acceptance: no mutation during traversal, clear termination, tests for empty and unequal inputs, and a short complexity analysis.
