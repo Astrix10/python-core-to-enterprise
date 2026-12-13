@@ -1,17 +1,19 @@
-# Chapter 20 — Testing Debugging and Code Quality — Theory
+# Testing, Debugging and Code Quality — Advanced Theory
 
-## Core concepts
-unittest, pytest, fixtures, parameterization, mocks, unit/integration tests, coverage, pdb, traceback analysis, logging, linting, formatting and refactoring.
+## Test design
+Unit tests isolate a behavior and verify observable contracts. Integration tests verify collaboration between components; end-to-end tests exercise a complete user workflow. Keep tests deterministic, independent and fast enough to run frequently.
 
-## Engineering guidance
-Prefer readable code, handle boundary/error cases, use standard-library tools where sufficient, add useful type hints and test observable behavior. Label CPython-specific details and version dependencies explicitly.
+## unittest and test structure
+Use unittest.TestCase or pytest if the project explicitly adopts it. Arrange-Act-Assert makes intent visible. Parameterize boundary cases; test exceptions and side effects as well as happy paths. Avoid tests coupled to private implementation details.
 
-## Common pitfalls
-- Ignoring edge cases and invalid inputs.
-- Treating implementation details as language guarantees.
-- Optimizing without measurement.
+## Doubles and isolation
+Mocks are useful for verifying interactions at external boundaries, but excessive mocking can test the mock setup rather than behavior. Prefer fakes or in-memory adapters when they provide clearer contracts.
 
-## References
-- [Python Tutorial](https://docs.python.org/3/tutorial/)
-- [Language Reference](https://docs.python.org/3/reference/)
-- [Standard Library](https://docs.python.org/3/library/)
+## Debugging and observability
+Use tracebacks, breakpoints, logging and minimal reproductions. Log useful context without secrets. Assertions express developer invariants; runtime validation must use explicit checks.
+
+## Quality gates
+Use formatters, linters, type checkers, coverage and CI as feedback, not as proof of correctness. Coverage measures execution, not assertion quality. Review tests for meaningful failure detection.
+
+## Design for testability
+Inject clocks, random sources and external clients rather than hard-coding global dependencies. Make side effects explicit and keep domain logic deterministic.
