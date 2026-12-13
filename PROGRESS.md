@@ -1,66 +1,27 @@
 # Curriculum Progress
 
-This tracker reflects the files currently committed. A chapter is not complete merely because its initial learning pack exists.
+## Chapter expansion status — 2026-12-13
 
-## Repository foundation
+Chapters 02–07 are undergoing expansion to match the repository chapter authoring standard. Do not mark them complete yet.
 
-- [x] Python-only scope defined (AI, ML, data science and framework tracks excluded)
-- [x] 28-chapter curriculum published
-- [x] Chapter authoring standard documented
-- [ ] Automated example validation workflow
-- [ ] Repository-wide cross-link and execution review
-
-## Chapter status
-
-| Chapter | Topic | Status |
+| Chapter | Topic | Expansion status |
 |---:|---|---|
-| 01 | Introduction to Python | Initial chapter content authored |
-| 02 | Variables, Types and Object References | Initial learning pack authored |
-| 03 | Operators and Expressions | Initial learning pack authored |
-| 04 | Conditional Statements and Control Flow | Initial learning pack authored |
-| 05 | Loops and Iteration | Initial learning pack authored |
-| 06 | Strings and Text Processing | Initial learning pack authored |
-| 07 | Built-in Data Structures | Initial learning pack authored |
-| 08 | Functions | Initial learning pack authored |
-| 09 | Comprehensions and Functional Programming | Initial learning pack authored |
-| 10 | Modules, Packages and Imports | Initial learning pack authored |
-| 11 | Exception Handling | Initial learning pack authored |
-| 12 | File Handling and Serialization | Initial learning pack authored |
-| 13 | Object-Oriented Programming | Initial learning pack authored |
-| 14 | Iterators and Generators | Initial learning pack authored |
-| 15 | Decorators and Closures | Initial learning pack authored |
-| 16 | Context Managers and Resource Management | Initial learning pack authored |
-| 17 | Type Hints and Modern Python | Initial learning pack authored |
-| 18 | Python Internals and Language Mechanics | Initial learning pack authored |
-| 19 | Python Standard Library | Initial learning pack authored |
-| 20 | Testing, Debugging and Code Quality | Initial learning pack authored |
-| 21 | Development Environment and Packaging | Initial learning pack authored |
-| 22 | Concurrency and Parallelism | Initial learning pack authored |
-| 23 | Asynchronous Python | Initial learning pack authored |
-| 24 | Performance, Security and Engineering Practices | Initial learning pack authored |
-| 25 | Data Structures and Algorithms with Python | Initial learning pack authored |
-| 26 | Design Principles and Patterns | Initial learning pack authored |
-| 27 | Python Projects and Capstones | Initial learning pack authored |
-| 28 | Python Interview Preparation | Initial learning pack authored |
+| 02 | Variables, Types and Object References | Internal-working notes, concept diagram and graded runnable examples added; remaining standard sections and review pending |
+| 03 | Operators and Expressions | Internal-working notes, concept diagram and graded runnable examples added; remaining standard sections and review pending |
+| 04 | Conditional Statements and Control Flow | Internal-working notes and concept diagram added; graded examples and remaining standard sections pending |
+| 05 | Loops and Iteration | Internal-working notes and concept diagram added; graded examples and remaining standard sections pending |
+| 06 | Strings and Text Processing | Internal-working notes and concept diagram added; graded examples and remaining standard sections pending |
+| 07 | Built-in Data Structures | Internal-working notes and concept diagram added; graded examples and remaining standard sections pending |
 
-## What “initial learning pack authored” means
+## Required remaining work for Chapters 02–07
 
-Chapters 02–28 currently have a chapter README, theory overview, runnable example and practice/interview review file. These are first-pass foundations, not a claim that every chapter already meets the full depth of the chapter standard.
+- [ ] Expand each chapter README and theory to the full authoring standard.
+- [ ] Add beginner, intermediate, advanced, output-based and scenario-based question banks with worked explanations.
+- [ ] Add exercises with separate worked solutions.
+- [ ] Add chapter-specific project/lab requirements and milestones.
+- [ ] Add interview preparation and follow-up prompts.
+- [ ] Validate every example under Python 3.12+ and correct expected output.
+- [ ] Verify paths and remove any accidental duplicate/nested directories.
+- [ ] Review links and cross-references.
 
-## Remaining quality work
-
-- [ ] Expand each chapter with detailed topic-by-topic explanations and internal mechanics where relevant.
-- [ ] Add dedicated beginner, intermediate, advanced, output-based and scenario-based question banks with worked answers.
-- [ ] Add graded exercises and separate, fully explained solutions.
-- [ ] Add diagrams and chapter projects where they materially improve learning.
-- [ ] Execute and validate every example under the documented Python version.
-- [ ] Review links, formatting, typing and test coverage.
-
-## Status definitions
-
-- **Planned:** only listed in the roadmap.
-- **Initial learning pack authored:** starter content and an example are present.
-- **Review:** expanded content exists and is undergoing accuracy/execution checks.
-- **Complete:** all required chapter sections exist, examples are checked, and exercises, solutions and review material are present.
-
-Update this tracker only after verifying the corresponding files and content.
+A chapter is complete only after all required sections are present and checked. Existing starter practice files and single-example files are not a substitute for the full chapter structure.
