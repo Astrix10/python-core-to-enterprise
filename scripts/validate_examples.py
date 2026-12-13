@@ -8,7 +8,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-EXAMPLE_FILES = sorted(
+ARGUMENTS = {\n    "01-introduction-to-python/examples/intermediate/arguments.py": ["Ada"],\n}\n\nEXAMPLE_FILES = sorted(
     path
     for chapter in ROOT.glob("[0-9][0-9]-*")
     for path in (chapter / "examples").rglob("*.py")
@@ -27,7 +27,7 @@ def main() -> int:
             compile(source, str(relative), "exec")
             with tempfile.TemporaryDirectory(prefix="python-curriculum-") as workdir:
                 completed = subprocess.run(
-                    [sys.executable, str(example)],
+                    [sys.executable, str(example), *ARGUMENTS.get(relative.as_posix(), [])],
                     cwd=workdir,
                     text=True,
                     capture_output=True,
