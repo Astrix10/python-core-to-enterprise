@@ -1,0 +1,2 @@
+# Answers and Explanations
+Truth testing calls __bool__, otherwise __len__, otherwise defaults to true. match/case was added in Python 3.10. A guard is evaluated only after its pattern matches. Loop else runs only when the loop finishes without break. Use guard clauses to make invalid cases explicit and reduce nesting.
