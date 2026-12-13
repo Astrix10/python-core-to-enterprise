@@ -1,17 +1,16 @@
-# Chapter 25 — Data Structures and Algorithms with Python — Theory
+# Data Structures and Algorithms with Python — Advanced Theory
 
-## Core concepts
-Complexity, arrays, hash maps, stacks, queues, linked lists, searching, sorting, recursion, backtracking, trees, heaps, graphs, greedy and dynamic programming.
+## Complexity analysis
+Use Big-O for asymptotic growth, but distinguish worst, average and amortized costs. Analyze time and auxiliary space. State input dimensions and assumptions; nested loops do not automatically imply quadratic behavior if their ranges differ.
 
-## Engineering guidance
-Prefer readable code, handle boundary/error cases, use standard-library tools where sufficient, add useful type hints and test observable behavior. Label CPython-specific details and version dependencies explicitly.
+## Core structures
+Arrays/lists provide indexed access and dynamic append; insertion near the front shifts elements. Linked structures trade indexing for pointer traversal. Stacks and queues model order constraints; deque supports efficient operations at both ends. Hash tables provide average constant-time lookup under suitable hashing; heaps support priority access; trees support ordered operations when balanced.
 
-## Common pitfalls
-- Ignoring edge cases and invalid inputs.
-- Treating implementation details as language guarantees.
-- Optimizing without measurement.
+## Algorithmic patterns
+Use two pointers for ordered/sequential scans, sliding windows for contiguous ranges, prefix sums for repeated range aggregation, binary search for monotonic predicates, BFS for unweighted shortest paths, DFS for traversal/backtracking, and dynamic programming when overlapping subproblems and optimal substructure exist.
 
-## References
-- [Python Tutorial](https://docs.python.org/3/tutorial/)
-- [Language Reference](https://docs.python.org/3/reference/)
-- [Standard Library](https://docs.python.org/3/library/)
+## Python-specific choices
+Use collections.deque for queues, heapq for heaps, bisect for sorted sequences, Counter/defaultdict for counting/grouping, and set/dict for membership. Avoid list.pop(0) for queue workloads.
+
+## Correctness
+Define invariants, preconditions and postconditions. Test empty/singleton inputs, duplicates, negative values, sorted/reverse-sorted data and boundary sizes. Prefer clear implementations before micro-optimizing.
