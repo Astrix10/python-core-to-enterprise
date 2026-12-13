@@ -1,17 +1,19 @@
-# Chapter 23 — Asynchronous Python — Theory
+# Asynchronous Python — Advanced Theory
 
-## Core concepts
-Coroutines, async/await, event loop, tasks, futures, gather, TaskGroup, cancellation, timeouts, async generators, queues and synchronization.
+## Coroutines and event loop
+An async def function creates a coroutine function; calling it creates a coroutine object. It runs when awaited or scheduled. The event loop coordinates tasks and I/O readiness. await suspends the current coroutine until an awaitable completes, allowing other tasks to progress.
 
-## Engineering guidance
-Prefer readable code, handle boundary/error cases, use standard-library tools where sufficient, add useful type hints and test observable behavior. Label CPython-specific details and version dependencies explicitly.
+## Concurrency and blocking
+asyncio is cooperative: a task yields control at await points. CPU-heavy synchronous work and blocking I/O stall the event loop. Use asyncio.to_thread for blocking I/O that cannot be made async, or a process executor for CPU-heavy work.
 
-## Common pitfalls
-- Ignoring edge cases and invalid inputs.
-- Treating implementation details as language guarantees.
-- Optimizing without measurement.
+## Tasks and structured concurrency
+create_task schedules a coroutine. TaskGroup (Python 3.11+) provides structured task lifetime: child tasks are awaited as a group and failures are combined. Prefer structured concurrency over detached background tasks with unclear ownership.
 
-## References
-- [Python Tutorial](https://docs.python.org/3/tutorial/)
-- [Language Reference](https://docs.python.org/3/reference/)
-- [Standard Library](https://docs.python.org/3/library/)
+## Cancellation and timeouts
+Cancellation is delivered as CancelledError at an await point. Cleanup belongs in finally or async context managers; do not swallow cancellation casually. Use asyncio.timeout (3.11+) to bound operations and understand that cancellation is cooperative.
+
+## Synchronization and queues
+asyncio locks, events, semaphores and queues coordinate tasks within an event loop; they are not thread-safe substitutes for threading primitives. Bound queues to provide backpressure.
+
+## Design
+Keep async boundaries explicit, avoid mixing event-loop ownership, and test cancellation, timeout, partial failure and shutdown.
