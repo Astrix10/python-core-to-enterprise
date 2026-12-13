@@ -1,0 +1,2 @@
+# Solutions
+Use ordered conditions from most specific to least specific. For command dispatch, match the command shape and use a guard for value constraints. In a search loop, break on success; loop else then represents the not-found path. Tests should cover each branch, boundary and malformed command.
