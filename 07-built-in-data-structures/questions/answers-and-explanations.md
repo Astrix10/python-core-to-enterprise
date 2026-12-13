@@ -1,0 +1,2 @@
+# Answers and Explanations
+Lists are mutable ordered sequences; tuples are immutable ordered sequences, but may contain mutable members. Sets store unique hashable elements. Dictionary keys must be hashable and obey stable hash/equality semantics while stored. list.sort mutates the list and returns None; sorted returns a new list. Sorting is stable. Average hash lookup is typically O(1), but worst-case behavior can degrade. Dict insertion order is guaranteed from Python 3.7.
