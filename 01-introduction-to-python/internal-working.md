@@ -1,55 +1,9 @@
-# Chapter 01 — Internal Working
+# Introduction — Interpreter and Execution Model
 
-## Language vs implementation
+Python source is parsed according to the language grammar. Implementations may compile source to an intermediate form and execute it using their own runtime. CPython commonly compiles source to bytecode and evaluates it in its virtual machine; this is an implementation description, not a promise that every Python implementation uses bytecode.
 
-The Python language defines syntax and observable semantics. An implementation is a concrete runtime that provides those semantics.
+A module has a namespace and an execution context. When run as the program entry point, its __name__ is "__main__"; when imported, its name is normally the qualified module name. The main guard uses this distinction to keep command-line behavior from running during import.
 
-- **CPython:** the reference implementation, primarily implemented in C.
-- **PyPy:** an alternative implementation that includes a tracing JIT.
-- Other implementations and embedded runtimes may make different engineering choices.
+The interpreter executable, environment and import path affect which code is executed. Inspect sys.executable, sys.version and sys.path when diagnosing environment mismatches.
 
-When learning internals, label a statement as either a language-level behavior or an implementation detail.
-
-## From source to execution in CPython
-
-A simplified CPython path is:
-
-1. Source text is decoded.
-2. The tokenizer and parser recognize the program's structure.
-3. The compiler produces code objects.
-4. Code objects contain instructions and metadata.
-5. The evaluation machinery executes those instructions.
-
-This is a conceptual overview. Exact compilation, caching and execution details can change between CPython releases.
-
-## Inspecting bytecode
-
-The standard-library `dis` module can disassemble code objects:
-
-```python
-import dis
-
-def add(left: int, right: int) -> int:
-    return left + right
-
-dis.dis(add)
-```
-
-The displayed instructions are implementation- and version-dependent. Do not memorize a particular opcode sequence as a language guarantee.
-
-## Module execution
-
-A module has a namespace. Its top-level statements execute when it is first imported (subject to import caching), or when it is run as the main program. This is why module-level side effects should be used deliberately.
-
-## What this chapter does not claim
-
-- Not every Python implementation compiles to CPython bytecode.
-- Bytecode is not a stable cross-version interface.
-- The exact memory layout of objects is not specified by the language.
-- CPython's internal optimizations may change across versions.
-
-## References
-
-- [Execution model](https://docs.python.org/3/reference/executionmodel.html)
-- [CPython bytecode documentation](https://docs.python.org/3/library/dis.html)
-- [Python FAQ: implementation details](https://docs.python.org/3/faq/)
+References: [Execution model](https://docs.python.org/3.12/reference/executionmodel.html), [Python command line](https://docs.python.org/3.12/using/cmdline.html), [import system](https://docs.python.org/3.12/reference/import.html).
