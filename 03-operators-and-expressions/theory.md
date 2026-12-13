@@ -1,32 +1,42 @@
 # Chapter 03 — Operators and Expressions
 
-## Core concepts
+## 1. Arithmetic
+Python provides +, -, *, /, //, %, **. True division returns a quotient; floor division rounds down toward negative infinity. Modulo follows the floor-division identity, so negative operands require care.
 
-Cover arithmetic, comparison, logical, assignment, bitwise, membership and identity operators. Understand precedence, associativity, short-circuiting and truth-value testing. Prefer parentheses when they improve clarity; do not confuse bitwise operators with boolean operators.
+## 2. Comparisons
+==, !=, <, <=, > and >= compare values. Chained comparisons such as low <= value < high are supported and evaluate the middle expression once. Membership uses in; identity uses is.
 
-## Practical example
+## 3. Boolean operators and truthiness
+and/or short-circuit and return one of their operands, not necessarily bool. not returns bool. Empty containers, zero, False and None are falsy. Use and/or for boolean logic, not bitwise &/|.
 
-See [examples/main.py](examples/main.py). Run it with:
+## 4. Bitwise operators
+&, |, ^, ~, << and >> operate on integer bit patterns. They are useful for masks and flags. They are not replacements for boolean control flow.
 
-```bash
-python 03-operators-and-expressions/examples/main.py
+## 5. Precedence and associativity
+Operators have defined precedence and associativity. Parenthesize complex expressions to communicate intent. Avoid expressions whose correctness depends on readers remembering a long precedence chain.
+
+## 6. Operator overloading
+Classes can implement methods such as __add__, __eq__ and __lt__. Return NotImplemented for unsupported operand types so Python can try reflected operations or raise an appropriate error.
+
+## Runnable example
+```python
+print(7 / 2, 7 // 2, -7 // 2, 7 % 2)
+print("" or "fallback")
+print(1 < 3 < 5)
 ```
 
-## Engineering guidance
-- Prefer readable, explicit code over clever constructs.
-- Check edge cases and document assumptions.
-- Use standard-library functionality where it is sufficient.
-- Add type hints where they clarify contracts.
-- Test behavior rather than implementation details.
+Output:
+```text
+3.5 3 -4 1
+fallback
+True
+```
 
-## Common pitfalls
-- Applying a feature without understanding its semantics.
-- Ignoring empty inputs, invalid values or boundary conditions.
-- Assuming CPython implementation details are guaranteed by the language.
-- Optimizing without measurement.
+## Common mistakes
+- Assuming floor division truncates toward zero.
+- Assuming and/or always return bool.
+- Confusing identity with equality.
+- Using bitwise operators for conditions.
+- Writing dense expressions with implicit precedence.
 
-## Further reading
-- [Python Tutorial](https://docs.python.org/3/tutorial/)
-- [Python Language Reference](https://docs.python.org/3/reference/)
-- [Python Standard Library](https://docs.python.org/3/library/)
-- [Python FAQ](https://docs.python.org/3/faq/)
+Further reading: [Expressions](https://docs.python.org/3/reference/expressions.html), [operator module](https://docs.python.org/3/library/operator.html).
