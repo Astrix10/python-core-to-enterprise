@@ -50,7 +50,11 @@ By completing this curriculum, you should be able to:
 | 27 | Python Projects and Capstones | Progressive projects from beginner to expert |
 | 28 | Python Interview Preparation | Fundamentals, internals, output questions, scenarios and coding |
 
-See [ROADMAP.md](ROADMAP.md) for the detailed topic breakdown and [CHAPTER-STANDARD.md](CHAPTER-STANDARD.md) for the required chapter format.
+See [ROADMAP.md](ROADMAP.md) for the detailed topic breakdown, [CHAPTER-STANDARD.md](CHAPTER-STANDARD.md) for the chapter quality bar, and [PROGRESS.md](PROGRESS.md) for repository-wide expansion and validation status.
+
+## Validate the curriculum
+
+Run `python scripts/validate_examples.py` from the repository root to compile and execute every chapter example in an isolated temporary directory. GitHub Actions runs the same check with Python 3.12 on pushes and pull requests.
 
 ## How to study
 
