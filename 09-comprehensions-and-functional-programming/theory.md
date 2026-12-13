@@ -1,19 +1,16 @@
-# Chapter 09 — Comprehensions and Functional Programming — Theory
+# Comprehensions and Functional Programming — Advanced Theory
 
-## Core concepts
-List/set/dict comprehensions, generator expressions, map, filter, any, all, reduce, lambda, higher-order functions, pure functions and lazy evaluation.
+## Comprehensions
+List, set and dictionary comprehensions construct collections from iterables with optional filters and nested clauses. Keep them simple; move multi-step transformations into named functions.
 
-## Engineering guidance
-Prefer readable, explicit code. Handle empty, invalid and boundary inputs. Use standard-library tools where sufficient. Add type hints where they clarify contracts. Test observable behavior, not incidental implementation details. Clearly label CPython-specific details and version dependencies.
+## Laziness
+Generator expressions produce values on demand. They reduce intermediate allocations but are usually one-shot iterators; exceptions and side effects may occur during iteration rather than construction. Materialize at boundaries when indexing, repeated traversal or stable snapshots are required.
 
-## Common pitfalls
-- Applying a feature without understanding its semantics.
-- Ignoring error paths and boundary conditions.
-- Treating implementation details as language guarantees.
-- Optimizing without measurement.
+## Functional tools
+map transforms, filter selects, any/all short-circuit, and functools.reduce folds an iterable. Prefer a comprehension or built-in when it communicates intent more clearly. Use reduce only when a fold is genuinely clearer.
 
-## References
-- [Python Tutorial](https://docs.python.org/3/tutorial/)
-- [Language Reference](https://docs.python.org/3/reference/)
-- [Standard Library](https://docs.python.org/3/library/)
-- [Python FAQ](https://docs.python.org/3/faq/)
+## Functions as values and purity
+Higher-order functions accept or return callables. lambda is limited to one expression and suits small local callbacks. A pure function has no observable side effects and returns the same result for the same inputs; Python does not enforce purity.
+
+## Trade-offs
+Lazy pipelines save memory but defer work and errors. Eager collections use more memory but are repeatable and inspectable. Measure representative workloads.
