@@ -1,0 +1,17 @@
+# Chapter 16 — Context Managers and Resource Management — Theory
+
+## Core concepts
+with protocol, __enter__/__exit__, contextlib.contextmanager, ExitStack, exception suppression and deterministic cleanup.
+
+## Engineering guidance
+Prefer readable code, handle boundary and error cases, use standard-library tools where sufficient, add useful type hints and test observable behavior. Label CPython-specific details and version dependencies explicitly.
+
+## Common pitfalls
+- Ignoring edge cases and invalid inputs.
+- Treating implementation details as language guarantees.
+- Optimizing without measurement.
+
+## References
+- [Python Tutorial](https://docs.python.org/3/tutorial/)
+- [Language Reference](https://docs.python.org/3/reference/)
+- [Standard Library](https://docs.python.org/3/library/)
