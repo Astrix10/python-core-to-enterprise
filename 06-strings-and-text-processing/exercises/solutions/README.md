@@ -1,0 +1,2 @@
+# Solutions
+Use strip for boundary whitespace and join to assemble multiple fragments. Use explicit UTF-8 at text file boundaries. Encode converts Unicode text into bytes; decode performs the reverse. Use re.fullmatch for whole-input validation. Do not silently ignore decoding errors unless data-loss behavior is an explicit requirement; report or handle the error deliberately.
