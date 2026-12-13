@@ -1,17 +1,16 @@
-# Chapter 27 — Python Projects and Capstones — Theory
+# Python Projects and Capstones — Advanced Theory
 
-## Core concepts
-Progressive general-purpose projects with requirements, modular design, typing, tests, error handling, logging, packaging and documentation. No AI/data-science/framework track.
+## From requirements to design
+Translate a vague request into actors, use cases, data contracts, constraints and acceptance criteria. Identify non-functional requirements such as performance, reliability, security, portability and operability.
 
-## Engineering guidance
-Prefer readable code, handle boundary/error cases, use standard-library tools where sufficient, add useful type hints and test observable behavior. Label CPython-specific details and version dependencies explicitly.
+## Architecture
+Separate domain rules from adapters such as CLI, filesystem and external processes. Define module boundaries around cohesive responsibilities. Keep dependencies pointing inward toward stable domain policy. Use dependency injection for clocks, storage and other nondeterministic collaborators.
 
-## Common pitfalls
-- Ignoring edge cases and invalid inputs.
-- Treating implementation details as language guarantees.
-- Optimizing without measurement.
+## Delivery practices
+Build incrementally with vertical slices. Maintain a runnable main branch, automated tests, formatting/type checks and useful documentation. Use version control with small reviewable commits. Record architectural decisions and trade-offs.
 
-## References
-- [Python Tutorial](https://docs.python.org/3/tutorial/)
-- [Language Reference](https://docs.python.org/3/reference/)
-- [Standard Library](https://docs.python.org/3/library/)
+## Reliability and operations
+Define error taxonomy, logging policy, configuration strategy, resource limits and graceful shutdown. Design retries around idempotency. Avoid secrets in source or logs.
+
+## Capstone quality
+A project is not complete merely because it runs locally. It should be installable, testable from a clean environment, documented, observable and resilient to invalid inputs. Include reproducible setup and a demonstration workflow.
