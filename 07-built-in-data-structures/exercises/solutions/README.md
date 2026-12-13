@@ -1,0 +1,2 @@
+# Solutions
+Preserve first-seen order by tracking a set of seen values while appending to a result list. Count frequencies with dict.get or collections.Counter. Use set operators for set algebra. For multiple sort keys, pass a tuple from key=; sorting is stable. For nested data, explicitly document shallow sharing or use a deliberate deep-copy policy. Avoid assuming set iteration order.
