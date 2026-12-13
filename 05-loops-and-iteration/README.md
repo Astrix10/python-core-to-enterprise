@@ -1,28 +1,37 @@
 # Chapter 05 — Loops and Iteration
 
 ## Purpose
-Build a reliable understanding of loops and iteration as part of core-to-advanced Python.
+Master Python iteration and write loops with correct termination and predictable complexity.
+
+## Prerequisites
+Chapters 01–04; Python 3.12+.
 
 ## Learning outcomes
-- Explain the chapter's key concepts and terminology.
-- Select appropriate Python features for a given problem.
-- Write and run idiomatic examples.
-- Identify edge cases, trade-offs and common mistakes.
+- Explain iterable and iterator protocols.
+- Use for, while, range, enumerate and zip.
+- Apply break, continue and loop else correctly.
+- Analyze nested-loop complexity and avoid unsafe mutation during iteration.
 
-## Topic coverage
-Use for to iterate over iterables and while for condition-controlled repetition. Master range, enumerate, zip, reversed and sorted. Understand loop control, iterator exhaustion and avoiding mutation of a collection while iterating over it.
+## Topics
+1. for and iterable objects
+2. while and loop invariants
+3. range
+4. enumerate and zip
+5. Loop control and else
+6. Nested loops and complexity
+7. Mutation during iteration
+8. Sentinel loops
 
-## Study workflow
-1. Read [theory](theory.md).
-2. Run and modify [the example](examples/main.py).
-3. Complete [practice](practice.md) before checking your own notes.
-4. Explain the interview prompt aloud and review the official references.
+## Study sequence
+Read theory and internals, run graded examples, complete exercises, attempt question banks and build the batch report generator.
+
+## Resources
+- [Theory](theory.md) · [Internals](internal-working.md) · [Diagram](diagrams/concept-flow.md)
+- [Exercises](exercises/questions.md) · [Solutions](exercises/solutions/README.md)
+- [Interview prep](interview-preparation.md) · [Project](projects/chapter-lab.md)
 
 ## Completion checklist
-- [ ] Concepts understood
-- [ ] Example executed and modified
-- [ ] Exercises completed
-- [ ] Questions answered
-- [ ] Interview explanation practiced
-
-**Baseline:** Python 3.12+ unless a topic documents a different minimum version.
+- [ ] Examples executed
+- [ ] Termination and empty-input cases tested
+- [ ] Question banks answered
+- [ ] Batch report lab completed
