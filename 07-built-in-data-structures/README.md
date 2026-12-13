@@ -1,19 +1,38 @@
 # Chapter 07 — Built-in Data Structures
 
-## Outcomes
-- Explain the concepts and terminology in this chapter.
-- Select appropriate Python features for real problems.
-- Write, run and test idiomatic examples.
-- Discuss edge cases and trade-offs.
+## Purpose
+Choose and use Python's built-in collections based on semantics, complexity and ownership.
 
-## Coverage
-Lists, tuples, sets and dictionaries; mutability, hashability, slicing, unpacking, comprehensions, sorting, copying and operation complexity.
+## Prerequisites
+Chapters 01–06; Python 3.12+.
 
-## Study workflow
-Read theory, run examples, complete practice without copying, then rehearse the interview prompt. Target Python 3.12+ unless a version note says otherwise.
+## Learning outcomes
+- Select lists, tuples, sets and dictionaries appropriately.
+- Explain mutability, hashability and copying.
+- Use comprehensions and collection APIs.
+- Sort data and reason about common operation costs.
 
-## Checklist
-- [ ] Theory reviewed
-- [ ] Example executed and modified
-- [ ] Practice tasks completed
-- [ ] Interview explanation rehearsed
+## Topics
+1. Lists
+2. Tuples and unpacking
+3. Sets and set algebra
+4. Dictionaries and mapping APIs
+5. Comprehensions
+6. Mutability and copying
+7. Hashability
+8. Sorting and key functions
+9. Complexity and collection selection
+
+## Study sequence
+Read theory and internals, run graded examples, complete exercises, attempt question banks and build the inventory lab.
+
+## Resources
+- [Theory](theory.md) · [Internals](internal-working.md) · [Diagram](diagrams/concept-flow.md)
+- [Exercises](exercises/questions.md) · [Solutions](exercises/solutions/README.md)
+- [Interview prep](interview-preparation.md) · [Project](projects/chapter-lab.md)
+
+## Completion checklist
+- [ ] Collection examples run
+- [ ] Complexity trade-offs explained
+- [ ] Question banks answered
+- [ ] Inventory lab completed
