@@ -1,28 +1,35 @@
 # Chapter 04 — Conditional Statements and Control Flow
 
 ## Purpose
-Build a reliable understanding of conditional statements and control flow as part of core-to-advanced Python.
+Write explicit, testable decision logic and understand Python's branching and loop-control semantics.
+
+## Prerequisites
+Chapters 01–03; Python 3.12+.
 
 ## Learning outcomes
-- Explain the chapter's key concepts and terminology.
-- Select appropriate Python features for a given problem.
-- Write and run idiomatic examples.
-- Identify edge cases, trade-offs and common mistakes.
+- Apply truth-value testing and if/elif/else.
+- Use conditional expressions only for simple choices.
+- Match structured data with match/case (3.10+).
+- Explain guards, break, continue, pass and loop else.
 
-## Topic coverage
-Use if/elif/else, truthiness, conditional expressions and match/case (Python 3.10+). Understand break, continue, pass and loop else. Conditions evaluate objects through truth-value testing; empty containers and numeric zero are falsy.
+## Topics
+1. Truth-value testing
+2. if / elif / else
+3. Compound conditions and guard clauses
+4. Conditional expressions
+5. Structural pattern matching and guards
+6. Loop control and loop else
 
-## Study workflow
-1. Read [theory](theory.md).
-2. Run and modify [the example](examples/main.py).
-3. Complete [practice](practice.md) before checking your own notes.
-4. Explain the interview prompt aloud and review the official references.
+## Study sequence
+Read theory and internal-working notes, run beginner/intermediate/advanced examples, complete exercises, then attempt all question banks and the command-router lab.
+
+## Resources
+- [Theory](theory.md) · [Internals](internal-working.md) · [Diagram](diagrams/concept-flow.md)
+- [Exercises](exercises/questions.md) · [Solutions](exercises/solutions/README.md)
+- [Interview prep](interview-preparation.md) · [Project](projects/chapter-lab.md)
 
 ## Completion checklist
-- [ ] Concepts understood
-- [ ] Example executed and modified
-- [ ] Exercises completed
-- [ ] Questions answered
-- [ ] Interview explanation practiced
-
-**Baseline:** Python 3.12+ unless a topic documents a different minimum version.
+- [ ] All examples run
+- [ ] All branches and boundary cases tested
+- [ ] Question banks answered
+- [ ] Command router lab completed
