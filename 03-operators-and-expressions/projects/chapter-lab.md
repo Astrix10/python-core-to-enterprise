@@ -1,0 +1,3 @@
+# Chapter Lab — Expression Evaluator and Validator
+
+Build a small rule-validation module using arithmetic, comparison, membership and boolean operators. Keep rules explicit and avoid eval. Requirements: validate numeric ranges; demonstrate short-circuiting with safe predicates; implement a Vector value object with addition and equality; return NotImplemented for unsupported operand types; test negative division/modulo and boundary values. Acceptance: Python 3.12+, typed public functions, deterministic tests and documented operator semantics.
