@@ -1,0 +1,2 @@
+# Solutions
+Use range for arithmetic progressions and enumerate when both index and value are needed. Use zip(strict=True) when equal lengths are part of the input contract; otherwise handle truncation explicitly. A search loop breaks when found; its else suite handles exhaustion. Prefer a comprehension or new result list for filtering rather than changing the collection being traversed.
